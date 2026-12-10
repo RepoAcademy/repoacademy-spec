@@ -1,0 +1,10 @@
+{
+  "id": "primeiros-passos",
+  "title": "Primeiros passos",
+  "lessons": [
+    {
+      "id": "rede-local",
+      "path": "lessons/rede-local.json"
+    }
+  ]
+}

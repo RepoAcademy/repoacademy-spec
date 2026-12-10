@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RepoAcademy/repoacademy-spec/raw/refs/heads/main/schemas/v1.0.0/video-resource.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "provider",
+    "url"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/Identifier"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/Title"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/Description"
+    },
+    "provider": {
+      "const": "youtube"
+    },
+    "url": {
+      "type": "string",
+      "maxLength": 2048,
+      "format": "racs-youtube"
+    },
+    "durationSeconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 86400
+    },
+    "startSeconds": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86399
+    },
+    "transcript": {
+      "$ref": "common.schema.json#/$defs/ResourcePath"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "fundamentos",
+  "title": "Fundamentos",
+  "description": "Uma primeira leitura.",
+  "objectives": [
+    "Identificar dispositivos conectados."
+  ],
+  "modules": [
+    {
+      "id": "primeiros-passos",
+      "path": "modules/primeiros-passos.json"
+    }
+  ]
+}

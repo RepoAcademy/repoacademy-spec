@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RepoAcademy/repoacademy-spec/raw/refs/heads/main/schemas/v1.0.0/lesson.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "revision",
+    "title",
+    "required"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/Identifier"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/Title"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/Description"
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Objective"
+      },
+      "maxItems": 30
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Prerequisite"
+      },
+      "maxItems": 30
+    },
+    "revision": {
+      "$ref": "common.schema.json#/$defs/Revision"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "estimatedMinutes": {
+      "$ref": "common.schema.json#/$defs/EstimatedMinutes"
+    },
+    "content": {
+      "$ref": "common.schema.json#/$defs/ResourcePath"
+    },
+    "activities": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/EntityReference"
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "flashcards": {
+      "$ref": "common.schema.json#/$defs/ResourcePath"
+    },
+    "videos": {
+      "type": "array",
+      "items": {
+        "$ref": "video-resource.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 20
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "content"
+      ],
+      "properties": {
+        "content": true
+      }
+    },
+    {
+      "required": [
+        "activities"
+      ],
+      "properties": {
+        "activities": true
+      }
+    },
+    {
+      "required": [
+        "flashcards"
+      ],
+      "properties": {
+        "flashcards": true
+      }
+    },
+    {
+      "required": [
+        "videos"
+      ],
+      "properties": {
+        "videos": true
+      }
+    }
+  ]
+}

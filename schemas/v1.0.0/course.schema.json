@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RepoAcademy/repoacademy-spec/raw/refs/heads/main/schemas/v1.0.0/course.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "description",
+    "objectives",
+    "modules"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/Identifier"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/Title"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/Description"
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Objective"
+      },
+      "maxItems": 30
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Prerequisite"
+      },
+      "maxItems": 30
+    },
+    "difficulty": {
+      "$ref": "common.schema.json#/$defs/Difficulty"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S",
+        "maxLength": 64
+      },
+      "maxItems": 30
+    },
+    "cover": {
+      "$ref": "common.schema.json#/$defs/ResourcePath"
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/EntityReference"
+      },
+      "minItems": 1,
+      "maxItems": 100
+    }
+  }
+}

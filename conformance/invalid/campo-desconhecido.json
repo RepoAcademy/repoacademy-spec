@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentVersion": "1.0.0",
+  "id": "rede-de-exemplo",
+  "title": "Uma rede pequena",
+  "description": "Exemplo mínimo de organização de um curso.",
+  "language": "pt-BR",
+  "authors": [
+    {
+      "name": "RepoAcademy"
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "courses": [
+    {
+      "id": "fundamentos",
+      "path": "courses/fundamentos/course.json"
+    }
+  ],
+  "repositoryId": 1234
+}

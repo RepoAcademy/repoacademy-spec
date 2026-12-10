@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RepoAcademy/repoacademy-spec/raw/refs/heads/main/schemas/v1.0.0/common.schema.json",
+  "$defs": {
+    "Identifier": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$(?![\\s\\S])"
+    },
+    "Title": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 160
+    },
+    "Description": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 4000
+    },
+    "Objective": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 500
+    },
+    "Prerequisite": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 500
+    },
+    "Revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "Difficulty": {
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ]
+    },
+    "ResourcePath": {
+      "type": "string",
+      "maxLength": 512,
+      "pattern": "^(?:(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+/){0,19}(?!\\.{1,2}$)[A-Za-z0-9._-]+$(?![\\s\\S])"
+    },
+    "EntityReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "path"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "path": {
+          "$ref": "common.schema.json#/$defs/ResourcePath"
+        }
+      }
+    },
+    "Language": {
+      "type": "string",
+      "format": "racs-language"
+    },
+    "License": {
+      "type": "string",
+      "format": "racs-spdx"
+    },
+    "SemanticVersion": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)$(?![\\s\\S])"
+    },
+    "HttpsUrl": {
+      "type": "string",
+      "format": "racs-https"
+    },
+    "Author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "url": {
+          "$ref": "common.schema.json#/$defs/HttpsUrl"
+        }
+      }
+    },
+    "EstimatedMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1440
+    }
+  }
+}
