@@ -30,3 +30,17 @@ Os exemplos e os resultados de teste demonstram somente forma e formatos. O impo
 ## Licenças
 
 Schemas e código de validação usam [MIT](LICENSE). Este README e o Markdown autoral do curso de exemplo usam [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode), com atribuição ao RepoAcademy. O manifesto do exemplo declara a licença do material educacional. Dependências preservam suas próprias licenças.
+
+## Catálogo 1.0.0
+
+O candidato de contrato em `schemas/catalog/v1.0.0/` tem versão independente da RACS educacional. `npm run build` gera também `dist/catalog-validator.cjs`.
+
+Para validar a primeira projeção de metadados por revisão:
+
+```sh
+npm ci --ignore-scripts
+npm run build
+node --disallow-code-generation-from-strings scripts/verify-catalog.cjs /caminho/catalog.json
+```
+
+O verificador consulta metadados públicos no GitHub REST e lê somente o manifesto pelo SHA no Raw. Ele verifica estrutura, identidade, unicidade e correspondência com o manifesto; não executa scripts do curso, não altera o catálogo e não substitui a curadoria humana. Os limites operacionais desta verificação são 256 KiB por documento e 15 segundos por requisição.

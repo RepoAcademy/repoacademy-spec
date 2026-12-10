@@ -26,3 +26,7 @@ for (const name of names) {
 }
 mkdirSync(output, { recursive: true });
 writeFileSync(join(output, "validators.cjs"), standalone(ajv, exportsByName));
+
+const catalog = JSON.parse(readFileSync(join(__dirname, "../schemas/catalog/v1.0.0/catalog.schema.json"), "utf8"));
+ajv.addSchema(catalog);
+writeFileSync(join(output, "catalog-validator.cjs"), standalone(ajv, { catalog: catalog.$id }));

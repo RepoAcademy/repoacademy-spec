@@ -63,3 +63,23 @@ test("seleção de estrutura e formatos do manifesto", () => {
   expectDocument("manifest", { ...manifest, homepage: "ftp://example.org" }, false);
   expectDocument("manifest", { ...manifest, ...{ $schema: "./manifest.schema.json" } }, true);
 });
+
+test("schema do catálogo seleciona versão própria e exige fonte imutável e UTC", () => {
+  const { catalog } = require("../dist/catalog-validator.cjs");
+  const manifest = example("repoacademy.json");
+  const { id, schemaVersion, contentVersion, title, description, language, authors, license } = manifest;
+  const reviewedAt = "2026-12-10T14:40:39Z";
+  const source = { provider: "github", repositoryId: "99", owner: "RepoAcademy", repository: "curso-exemplo", commitSha: "a".repeat(40) };
+  const entry = { source, contentId: id, schemaVersion, contentVersion, title, description, language, authors, license, reviewedAt };
+  const value = { catalogSchemaVersion: "1.0.0", updatedAt: reviewedAt, entries: [entry] };
+  assert.equal(catalog(value), true, JSON.stringify(catalog.errors));
+  assert.equal(catalog({ ...value, catalogSchemaVersion: "1.1.0" }), false);
+  assert.equal(catalog({ ...value, entries: [{ ...entry, source: { ...source, commitSha: "main" } }] }), false);
+  assert.equal(catalog({ ...value, updatedAt: "2026-02-30T14:00:00Z" }), false);
+  assert.equal(catalog({ ...value, updatedAt: "2026-12-10T14:40:39+00:00" }), false);
+});
+
+test("a verificação do catálogo detecta chaves JSON duplicadas", () => {
+  const { parseJson } = require("../scripts/verify-catalog.cjs");
+  assert.throws(() => parseJson('{"id":1,"i\\u0064":2}', "manifesto"), /chave JSON duplicada/);
+});

@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RepoAcademy/repoacademy-spec/raw/refs/heads/main/schemas/catalog/v1.0.0/catalog.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalogSchemaVersion",
+    "updatedAt",
+    "entries"
+  ],
+  "properties": {
+    "catalogSchemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "racs-utc"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CatalogEntry"
+      }
+    }
+  },
+  "$defs": {
+    "SourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "repositoryId",
+        "owner",
+        "repository",
+        "commitSha"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "const": "github"
+        },
+        "repositoryId": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$(?![\\s\\S])"
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$(?![\\s\\S])"
+        },
+        "repository": {
+          "type": "string",
+          "pattern": "^(?!\\.{1,2}$)[A-Za-z0-9_.-]{1,100}$(?![\\s\\S])"
+        },
+        "commitSha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$(?![\\s\\S])"
+        }
+      }
+    },
+    "CatalogEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "contentId",
+        "schemaVersion",
+        "contentVersion",
+        "title",
+        "description",
+        "language",
+        "authors",
+        "license",
+        "reviewedAt"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/SourceReference"
+        },
+        "contentId": {
+          "$ref": "../../v1.0.0/common.schema.json#/$defs/Identifier"
+        },
+        "schemaVersion": {
+          "$ref": "../../v1.0.0/common.schema.json#/$defs/SemanticVersion"
+        },
+        "contentVersion": {
+          "$ref": "../../v1.0.0/common.schema.json#/$defs/SemanticVersion"
+        },
+        "title": {
+          "$ref": "../../v1.0.0/common.schema.json#/$defs/Title"
+        },
+        "description": {
+          "$ref": "../../v1.0.0/common.schema.json#/$defs/Description"
+        },
+        "language": {
+          "$ref": "../../v1.0.0/common.schema.json#/$defs/Language"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "$ref": "../../v1.0.0/common.schema.json#/$defs/Author"
+          },
+          "minItems": 1,
+          "maxItems": 50
+        },
+        "license": {
+          "$ref": "../../v1.0.0/common.schema.json#/$defs/License"
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "racs-utc"
+        },
+        "difficulty": {
+          "$ref": "../../v1.0.0/common.schema.json#/$defs/Difficulty"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "\\S"
+          },
+          "maxItems": 30
+        },
+        "cover": {
+          "$ref": "../../v1.0.0/common.schema.json#/$defs/ResourcePath"
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "$ref": "../../v1.0.0/common.schema.json#/$defs/Objective"
+          },
+          "maxItems": 30
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "$ref": "../../v1.0.0/common.schema.json#/$defs/Prerequisite"
+          },
+          "maxItems": 30
+        }
+      }
+    }
+  }
+}

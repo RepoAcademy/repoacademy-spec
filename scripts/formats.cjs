@@ -37,7 +37,14 @@ function isYouTube(value) {
   return url.hostname === "www.youtube.com" && /^\/embed\/[A-Za-z0-9_-]{11}$/u.test(url.pathname);
 }
 
+function isUtc(value) {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$(?![\s\S])/u.test(value)) return false;
+  const time = Date.parse(value);
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 19) === value.slice(0, 19);
+}
+
 module.exports = {
+  "racs-utc": isUtc,
   "racs-language": isLanguage,
   "racs-spdx": (value) => licenses.has(value),
   "racs-https": (value) => Boolean(parseHttps(value)),
